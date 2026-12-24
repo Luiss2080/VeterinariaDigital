@@ -20,7 +20,20 @@ Aplicación web en PHP + MySQL con frontend en HTML/CSS/JS plano (sin framework)
 
 ## 🎬 Vista rápida
 
-No hay capturas: la app necesita un esquema MySQL que el repositorio no contiene. Flujo principal de uso:
+Capturas reales con datos de ejemplo. Como el repositorio no trae el esquema, se usó una base temporal con algunas tablas deducidas del código (usuarios, clientes, trabajadores y mascotas).
+
+<table>
+ <tr>
+  <td align="center" valign="top"><img src="docs/screenshots/login.png" width="420" alt="Inicio de sesión de la clínica"><br><sub>Inicio de sesión</sub></td>
+  <td align="center" valign="top"><img src="docs/screenshots/panel.png" width="420" alt="Panel de bienvenida con menú lateral"><br><sub>Panel principal</sub></td>
+ </tr>
+ <tr>
+  <td align="center" valign="top"><img src="docs/screenshots/clientes.png" width="420" alt="Formulario de registro de clientes con datos de ejemplo"><br><sub>Registro de clientes</sub></td>
+  <td align="center" valign="top"><img src="docs/screenshots/cliente-guardado.png" width="420" alt="Mensaje de éxito al registrar un cliente"><br><sub>Confirmación del registro</sub></td>
+ </tr>
+</table>
+
+Flujo principal de uso:
 
 ```text
 index.html (login) ──▶ Logica_PHP/Login.php ──▶ sesión PHP
@@ -91,7 +104,7 @@ flowchart LR
    php -S localhost:8000
    ```
 
-Los pasos 1, 2, 4 y 5 no se ejecutaron contra una base real en esta revisión, porque falta el esquema (paso 3).
+Los pasos 1, 2, 4 y 5 se probaron con MariaDB 10.11 y una base temporal con parte de las tablas: funcionaron el inicio de sesión y el alta de clientes y trabajadores. El resto de los módulos sigue sin probarse por falta del esquema (paso 3).
 
 <details>
 <summary>Estructura de carpetas</summary>
@@ -150,7 +163,6 @@ php tests/run.php
 - No hay recuperación de contraseña: el enlace del login es un marcador.
 - No hay registro público de usuarios; el primero se crea con el script.
 - Sin pruebas de integración ni de los endpoints.
-- Sin capturas de pantalla.
 
 ## 📄 Licencia
 
